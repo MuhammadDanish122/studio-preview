@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Desk Agent — the website receptionist that never misses a lead</title>
+<meta name="description" content="Front Desk Agent answers website visitors from your saved services, prices, hours and policies, qualifies them, and hands you a ready-to-call lead card.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../platform/platform.css"></head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+<header class="nav">
+  <a class="brand" href="#top"><span class="bell" aria-hidden="true"></span>Front Desk</a>
+  <nav aria-label="Main"><a href="#demo">Live demo</a><a href="#owner" data-view="owner">Owner view</a><a href="#pricing">Pricing</a></nav>
+  <a class="btn btn-sm" href="#demo">Try it</a>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="kicker">Website receptionist agent for local service businesses</p>
+    <h1>Every website visitor gets an answer. <span>You get the lead.</span></h1>
+    <p class="lede">When Harvard Business Review audited 2,241 US companies, 23% never replied to a web enquiry and the average reply took 42 hours. Front Desk replies in seconds: it answers only from your saved services, prices, hours and policies, asks what the visitor needs, how urgent it is and where they are, then hands you a lead card ready to call back.</p>
+    <div class="cta"><a class="btn" href="#demo" id="hero-demo">Watch a demo conversation</a><a class="btn btn-line" href="#owner" data-view="owner">See the owner view</a></div>
+    <ul class="pts"><li><b>Never makes things up.</b> Unknown question? It says so and writes you a handoff note.</li><li><b>Never sends or books.</b> No texts, calls or calendar changes. You stay in control.</li></ul>
+  </div>
+  <div class="hero-3d"><canvas id="scene" aria-hidden="true"></canvas></div>
+</section>
+
+<main id="demo" class="demo">
+  <div class="demo-bar">
+    <div class="seg" role="tablist" aria-label="View">
+      <button role="tab" aria-selected="true" data-view="visitor" id="v-visitor">Visitor view</button>
+      <button role="tab" aria-selected="false" data-view="owner" id="v-owner">Owner view <span class="count" id="lead-count">0</span></button>
+    </div>
+    <label class="biz">Sample business
+      <select id="biz"><option value="plumbing">Copperline Plumbing &amp; Heating</option><option value="salon">Fern &amp; Fade Salon</option></select>
+    </label>
+  </div>
+
+  <section id="visitor" class="visitor" aria-label="Sample business website with chat">
+    <div class="browser">
+      <div class="chrome"><i></i><i></i><i></i><span class="url" id="site-url">copperline.example</span></div>
+      <div class="site" id="site" tabindex="0" role="region" aria-label="Demo website preview"></div>
+      <aside class="chat" aria-label="Chat with the front desk">
+        <header class="chat-h"><span class="av" aria-hidden="true">FD</span><div><b id="chat-title">Copperline front desk</b><small>Answers from saved business info only</small></div><button class="icon" id="reset" title="Start a new conversation" aria-label="Start a new conversation">↺</button></header>
+        <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="composer" id="composer"><input id="msg" autocomplete="off" placeholder="Type a message…" aria-label="Message"><button class="btn btn-sm" type="submit">Send</button></form>
+        <p class="chat-note">Demo agent · rules-based matching over the saved info, no live AI model · nothing is sent or booked.</p>
+      </aside>
+    </div>
+    <div class="demo-actions"><button class="btn btn-line btn-sm" id="autoplay">▶ Play a sample conversation</button><span class="muted">Or type your own. Try a question it can't answer.</span></div>
+  </section>
+
+  <section id="owner" class="owner" hidden aria-label="Owner view">
+    <div class="owner-head"><div><h2>Leads ready for review</h2><p class="muted">The agent prepared these from website chats. Nothing has been sent to the customer. You call or message them yourself.</p></div>
+      <div class="row"><button class="btn btn-sm btn-line" id="export-leads">Export leads CSV</button><button class="btn btn-sm btn-line" id="clear-leads">Clear demo leads</button></div></div>
+    <div id="leads" class="leads"></div>
+    <div class="kb-grid">
+      <section class="kb"><h3>What the agent knows <small>(saved business info)</small></h3><div id="kb"></div></section>
+      <section class="kb"><h3>Handoff notes <small>(questions it wouldn't guess at)</small></h3><div id="handoffs"></div></section>
+    </div>
+  </section>
+</main>
+
+<section class="pricing" id="pricing">
+  <h2>Pricing <span class="tag warn">Proposed — not live, no checkout</span></h2>
+  <div class="prices">
+    <article><h3>Solo</h3><p class="p">$39<small>/mo</small></p><p>One website, up to 150 chats a month, lead cards by email digest.</p></article>
+    <article class="hl"><h3>Shop</h3><p class="p">$99<small>/mo</small></p><p>Unlimited chats, multiple staff, after-hours emergency triage rules.</p></article>
+    <article><h3>Setup</h3><p class="p">$149<small> once</small></p><p>I load your services, prices and policies and test the agent with you.</p></article>
+  </div>
+</section>
+<footer class="foot">Front Desk Agent · demo runs in your browser · sample businesses are fictional.</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/xlsx-lite.js"></script>
+<script src="js/kb.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+<script>window.PF_AGENT='frontdesk';</script><script src="../platform/platform-data.js"></script><script src="../platform/agents.js"></script><script src="../platform/network-data.js"></script><script src="../platform/intel.js"></script><script src="../platform/platform.js"></script></body>
+</html>

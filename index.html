@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four agent products · local preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0c0c10;color:#f3f1ec;font:16px/1.55 "Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(700px 400px at 15% 0%,rgba(70,236,213,.12),transparent 70%),radial-gradient(700px 400px at 85% 10%,rgba(255,181,71,.10),transparent 70%),radial-gradient(700px 500px at 50% 110%,rgba(196,87,42,.14),transparent 70%)}
+main{max-width:1180px;margin:0 auto;padding:64px clamp(16px,4vw,40px)}
+.k{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#a3a0a8}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.035em;margin:.25em 0 .3em;font-weight:850}
+.lede{color:#c9c6cf;max-width:640px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:24px;padding:26px;min-height:360px;border:1px solid rgba(255,255,255,.09);position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:rgba(255,255,255,.3);outline:none}
+.card .tag{font:600 11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.card h2{font-size:32px;letter-spacing:-.03em;margin:.4em 0 .2em}
+.card p{margin:0 0 14px;opacity:.85}.card ul{padding-left:18px;margin:0 0 auto;opacity:.85;font-size:14px}
+.card .go{margin-top:20px;font-weight:700}.card .go::after{content:" →"}
+.pl{background:linear-gradient(160deg,#0f2a33,#0b1220 60%);}.pl h2,.pl .go{color:#96f7e4}
+.ci{background:linear-gradient(160deg,#2a1d52,#140f2e 60%);font-family:inherit}.ci h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;color:#ffd48a}.ci .go{color:#ffd48a}
+.fd{background:linear-gradient(160deg,#fbf3e7,#efe2cf);color:#1d1a16}.fd h2,.fd .go{color:#c4572a}
+.re{background:linear-gradient(160deg,#10241f,#07080c 60%);}.re h2,.re .go{color:#6ef2d0}
+.orb{position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;filter:blur(2px);opacity:.55}
+.pl .orb{background:radial-gradient(circle at 35% 35%,#96f7e4,#0f766e 60%,transparent 70%)}.ci .orb{background:radial-gradient(circle at 35% 35%,#ffd48a,#7c5cff 60%,transparent 70%)}.fd .orb{background:radial-gradient(circle at 35% 35%,#ffb98f,#c4572a 60%,transparent 70%)}.re .orb{background:radial-gradient(circle at 35% 35%,#d8fff3,#159a7b 60%,transparent 70%)}
+.note{margin-top:36px;color:#a3a0a8;font-size:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:18px}
+.note code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:5px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}a.card{min-height:auto}}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body><div style="background:#111;color:#fff;padding:10px 16px;font:14px system-ui;text-align:center">Private review preview, not live. Demo data only, nothing is sent. <a style="color:#9cf" href="relay/index.html">Relay</a> · <a style="color:#9cf" href="studio/index.html">Studio agents</a> · <a style="color:#9cf" href="docs/architecture.html">Architecture</a> · <a style="color:#9cf" href="docs/research.html">Research</a></div>
+<main>
+  <p class="k">Local preview · not published</p>
+  <h1>Four agent products, ready to try.</h1>
+  <p class="lede">Each one does a real job with sample data, runs in your browser, and hands the result to a person to approve. Pick one to open.</p>
+  <div class="grid">
+    <a class="card pl" href="pennyleak/index.html"><span class="orb"></span><span class="tag">Money-leak agent</span><h2>Pennyleak</h2><p>Finds the money a business is quietly losing.</p><ul><li>Bank statement → checked rows, balance proof to the cent</li><li>Leak report: price rises, double charges, fees, subscriptions</li><li>Overdue invoices + reminder drafts</li><li>Duplicate receipts, Excel/CSV export</li></ul><span class="go">Open Pennyleak</span></a>
+    <a class="card ci" href="cited/index.html"><span class="orb"></span><span class="tag">AI-search visibility agent</span><h2>Cited</h2><p>Gets a business ready to be recommended by AI assistants.</p><ul><li>Checks site text for 8 facts assistants need</li><li>Readiness score with evidence</li><li>Questions it can / can't answer</li><li>Drafted FAQ, about copy and JSON-LD</li></ul><span class="go">Open Cited</span></a>
+    <a class="card fd" href="frontdesk/index.html"><span class="orb"></span><span class="tag">Website receptionist agent</span><h2>Front Desk</h2><p>Answers visitors and hands the owner a lead.</p><ul><li>Answers only from saved prices, hours, policies</li><li>Qualifies need, urgency, location</li><li>Handoff notes instead of guesses</li><li>Owner view with lead cards</li></ul><span class="go">Open Front Desk</span></a>
+    <a class="card re" href="relay/index.html"><span class="orb"></span><span class="tag">Mobile inbox agent</span><h2>Relay</h2><p>One agent on top of your chats and inboxes.</p><ul><li>Morning briefing across WhatsApp, Telegram, Instagram, Messenger, Teams, Gmail and Outlook</li><li>Sorted into needs you, waiting on others, and can ignore</li><li>Talk to it, or draft a reply and approve it</li><li>Sample chats only. Nothing is sent.</li></ul><span class="go">Open Relay</span></a>
+  </div>
+  <p class="note">Pitch kits and listing drafts are in each folder (<code>PITCH-KIT.md</code>, <code>LISTING-DRAFTS.md</code>). Prices shown inside the products are proposals. Nothing here is published, and no messages are sent.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pennyleak — find the money your business is quietly losing</title>
+<meta name="description" content="Pennyleak checks bank statements, overdue invoices and receipts in your browser, proves the balance to the cent, and shows where money is leaking.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../platform/platform.css"></head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Pennyleak home"><span class="brand-mark" aria-hidden="true"></span>Pennyleak</a>
+  <nav aria-label="Main">
+    <a href="#tool" data-goto="statements">Statements</a>
+    <a href="#tool" data-goto="invoices">Invoices</a>
+    <a href="#tool" data-goto="receipts">Receipts</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn btn-small" href="#tool" data-goto="statements">Try the sample</a>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow">Money-leak agent for small businesses &amp; bookkeepers</p>
+    <h1>Find the money your business is <em>quietly losing.</em></h1>
+    <p class="lede">Drop in a bank statement, an invoice list or a pile of receipts. Pennyleak turns them into clean rows, proves the statement balances to the cent, and points at the leaks: forgotten subscriptions, double charges, bank fees, price creep and money clients still owe you.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#tool" data-goto="statements" data-autorun="1">Run the sample statement</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+    <ul class="trust">
+      <li>Files never leave your browser</li>
+      <li>Balance proof to the cent</li>
+      <li>Excel &amp; CSV export</li>
+      <li>Drafts only — never sends email</li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="how-grid">
+    <article><span class="num">01</span><h3>Statements</h3><p>Rows extracted from a text PDF, checked line by line against the printed running balance. Opening + credits − debits must equal closing, or Pennyleak shows you exactly where the gap is.</p></article>
+    <article><span class="num">02</span><h3>Invoices</h3><p>Overdue invoices grouped by how late they are, total money owed, and reminder emails drafted per client — friendly first, firmer later. You copy and send them yourself.</p></article>
+    <article><span class="num">03</span><h3>Receipts</h3><p>Receipts become categorized expense rows. Duplicate receipts, repeated charges and quiet price increases are flagged before they reach your books.</p></article>
+  </div>
+</section>
+
+<main id="tool" class="tool">
+  <div class="tabs" role="tablist" aria-label="Pennyleak jobs">
+    <button role="tab" id="tab-statements" aria-controls="panel-statements" aria-selected="true" data-tab="statements">Statements</button>
+    <button role="tab" id="tab-invoices" aria-controls="panel-invoices" aria-selected="false" data-tab="invoices">Invoices</button>
+    <button role="tab" id="tab-receipts" aria-controls="panel-receipts" aria-selected="false" data-tab="receipts">Receipts</button>
+  </div>
+
+  <!-- STATEMENTS -->
+  <section class="panel" id="panel-statements" role="tabpanel" aria-labelledby="tab-statements">
+    <div class="panel-head">
+      <div>
+        <h2>Statement check</h2>
+        <p class="muted">Use the built-in sample, or upload a <strong>text-based</strong> PDF statement. Scanned/photo PDFs have no text layer and can't be read here yet.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="st-sample">Use sample statement</button>
+        <button class="btn btn-ghost" id="st-sample-gap" title="Same statement with rows missing, to show how gaps are caught">Sample with missing rows</button>
+        <label class="btn btn-ghost file">Upload PDF<input type="file" id="st-file" accept="application/pdf,.pdf"></label>
+        <a class="link" href="samples/sample-statement.pdf" download>Download sample PDF</a>
+      </div>
+    </div>
+    <div id="st-status" class="status" role="status" aria-live="polite"></div>
+    <div id="st-result" hidden>
+      <div class="cards" id="st-cards"></div>
+      <div class="grid-2">
+        <div class="box" id="st-proof"></div>
+        <div class="box" id="st-leaks"></div>
+      </div>
+      <div class="box">
+        <div class="box-head"><h3>Extracted rows</h3>
+          <div class="actions"><button class="btn btn-small" id="st-xlsx">Export Excel</button><button class="btn btn-small btn-ghost" id="st-csv">Export CSV</button></div>
+        </div>
+        <div class="table-wrap"><table id="st-table"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVOICES -->
+  <section class="panel" id="panel-invoices" role="tabpanel" aria-labelledby="tab-invoices" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Overdue invoices</h2>
+        <p class="muted">Use the sample list or upload a CSV with columns: <code>invoice, client, email, issue_date, due_date, amount, paid</code>. Pennyleak drafts reminders. <strong>It never sends email.</strong></p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="inv-sample">Use sample invoices</button>
+        <label class="btn btn-ghost file">Upload CSV<input type="file" id="inv-file" accept=".csv,text/csv"></label>
+        <button class="link" id="inv-template">Download CSV template</button>
+      </div>
+    </div>
+    <div class="row-inputs">
+      <label>Your business <input id="inv-biz" value="Harbor &amp; Pine Design Co."></label>
+      <label>Your name <input id="inv-name" value="Sam"></label>
+      <label>Check as of <input type="date" id="inv-asof"></label>
+    </div>
+    <div id="inv-status" class="status" role="status" aria-live="polite"></div>
+    <div id="inv-result" hidden>
+      <div class="cards" id="inv-cards"></div>
+      <div class="box"><h3>Lateness buckets</h3><div id="inv-buckets" class="buckets"></div></div>
+      <div class="box"><div class="box-head"><h3>Reminder drafts <span class="pill">review before sending</span></h3>
+        <div class="actions"><button class="btn btn-small btn-ghost" id="inv-csv">Export overdue CSV</button><button class="btn btn-small btn-ghost" id="inv-xlsx">Export Excel</button></div></div>
+        <div id="inv-drafts" class="drafts"></div></div>
+      <div class="box"><h3>All invoices</h3><div class="table-wrap"><table id="inv-table"></table></div></div>
+    </div>
+  </section>
+
+  <!-- RECEIPTS -->
+  <section class="panel" id="panel-receipts" role="tabpanel" aria-labelledby="tab-receipts" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Receipt check</h2>
+        <p class="muted">Use the sample receipts, upload a CSV (<code>date, merchant, total, receipt_no, notes</code>), or add text-based receipt PDFs (one receipt per file). Photo receipts need OCR, which this version doesn't do.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="rc-sample">Use sample receipts</button>
+        <label class="btn btn-ghost file">Upload CSV<input type="file" id="rc-file" accept=".csv,text/csv"></label>
+        <label class="btn btn-ghost file">Add receipt PDFs<input type="file" id="rc-pdf" accept="application/pdf,.pdf" multiple></label>
+        <a class="link" href="samples/sample-receipt.pdf" download>Sample receipt PDF</a>
+      </div>
+    </div>
+    <div id="rc-status" class="status" role="status" aria-live="polite"></div>
+    <div id="rc-result" hidden>
+      <div class="cards" id="rc-cards"></div>
+      <div class="grid-2">
+        <div class="box" id="rc-flags"></div>
+        <div class="box" id="rc-cats"></div>
+      </div>
+      <div class="box"><div class="box-head"><h3>Expense rows</h3>
+        <div class="actions"><button class="btn btn-small" id="rc-xlsx">Export Excel</button><button class="btn btn-small btn-ghost" id="rc-csv">Export CSV</button></div></div>
+        <div class="table-wrap"><table id="rc-table"></table></div></div>
+    </div>
+  </section>
+  <p class="fineprint">How Pennyleak decides: this version uses transparent rules (matching amounts, dates, merchant names and balances), not a live AI model, so every flag can be traced to the rows behind it. Treat flags as things to check, not accounting advice.</p>
+</main>
+
+<section class="pricing" id="pricing">
+  <h2>Pricing <span class="pill pill-warn">Proposed — not live, no checkout</span></h2>
+  <div class="price-grid">
+    <article><h3>Free</h3><p class="price">$0</p><ul><li>Sample data &amp; 3 files / month</li><li>Balance proof</li><li>CSV export</li></ul></article>
+    <article class="featured"><h3>Owner</h3><p class="price">$19<span>/mo</span></p><ul><li>Unlimited statements, invoices, receipts</li><li>Leak report &amp; reminder drafts</li><li>Excel export</li></ul></article>
+    <article><h3>Bookkeeper</h3><p class="price">$49<span>/mo</span></p><ul><li>Up to 25 client businesses</li><li>Batch upload</li><li>Branded leak reports</li></ul></article>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><strong>Pennyleak</strong> · built to run in your browser · sample data is fictional.</p>
+</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/pdf.worker.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/xlsx-lite.js"></script>
+<script src="js/sample-statement.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+<script>window.PF_AGENT='pennyleak';</script><script src="../platform/platform-data.js"></script><script src="../platform/agents.js"></script><script src="../platform/network-data.js"></script><script src="../platform/intel.js"></script><script src="../platform/platform.js"></script></body>
+</html>

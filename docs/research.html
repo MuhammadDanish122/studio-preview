@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>research</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a1a}pre,code{background:#f4f4f4;border-radius:4px}pre{padding:12px;overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px 10px}</style></head><body><p><a href="../index.html">← Preview home</a></p><h1>Research notes behind Relay&#39;s work automations (cycle 1, 5 Dec 2026)</h1>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Source</th>
+<th>What Relay does about it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>~43% of PMs name &quot;chasing people for status updates&quot; as the task they&#39;d most like to drop</td>
+<td>Elizabeth Harrin PM survey (LinkedIn post, Feb 2025)</td>
+<td>Ticket-aware status replies: matches &quot;any update?&quot; to the Jira ticket with no key, drafts status + what&#39;s left + a dated estimate with sources</td>
+</tr>
+<tr>
+<td>59% lose 5+ hours a week collating status; 42% say reports are outdated when read</td>
+<td>Lunav Project Governance Survey 2026</td>
+<td>Monday catch-up and one-pass review read Jira, PRs, commits, chats and calendar live, so the update is current</td>
+</tr>
+<tr>
+<td>73% see status reports &quot;painted greener than reality&quot;; 68% of leaders learn about trouble late</td>
+<td>Lunav 2026</td>
+<td>Honest verdicts (&quot;Only makes Thursday with plan B&quot;, &quot;Nobody owns NGX-150&quot;) and slip risk sorted first</td>
+</tr>
+<tr>
+<td>58% of a PM&#39;s week is admin</td>
+<td>ClickUp Manager Survey 2025 (12,847 PMs)</td>
+<td>Work logs, standups, meeting follow-ups and invites drafted from data that already exists</td>
+</tr>
+<tr>
+<td>Knowledge workers say they&#39;d work faster if information were easier to find (43%)</td>
+<td>Atlassian State of Teams 2025</td>
+<td>Cross-app linking: every chat about the same issue is linked to one ticket; answers pulled from runbooks/Slack history instead of booking calls</td>
+</tr>
+<tr>
+<td>&quot;The status updates became the actual work&quot; (engineering manager, Jul 2026)</td>
+<td>r/EngineeringManagers</td>
+<td>Standup written from commits/PRs; status replies drafted in seconds; leadership-ready summary in Work</td>
+</tr>
+</tbody></table>
+<h2>Ranked automations (time saved × frequency × trust)</h2>
+<ol>
+<li>Ticket-aware status replies (built)</li>
+<li>Monday catch-up / one-pass review (built)</li>
+<li>Promise tracker, incl. promises made in meetings (built)</li>
+<li>Unowned-blocker and slip-risk detection with plan B (built)</li>
+<li>Standup from commits and ticket moves (built)</li>
+<li>New-ticket drafting from chat with likely-cause commit (built)</li>
+<li>Answer-instead-of-meeting from runbooks and past threads (built)</li>
+<li>Meet-halfway + calendar slots + travel time (built)</li>
+</ol>
+<h2>Next research ideas</h2>
+<ul>
+<li>Duplicate-ticket detection across projects (same topic, different reporters).</li>
+<li>Customer-impact counter on tickets from chats (&quot;4 customers on Saturday&quot;).</li>
+<li>Leadership weekly digest with only changes since last week.</li>
+</ul>
+<h2>Cycle 4: sprint risk and stale work (07:20 PKT)</h2>
+<ul>
+<li>Easy Agile, State of Team Alignment 2026 (419 engineers/PMs): 80% of teams roll unfinished work into the next sprint; over a third roll 26-50%. <a href="https://www.easyagile.com/downloads/state-of-team-alignment-report-2026">https://www.easyagile.com/downloads/state-of-team-alignment-report-2026</a></li>
+<li>Retro &quot;State of Sprints 2026&quot;: leaders want a rollup of delivery-risk signals, not raw detail; recurring blockers reach leadership late. <a href="https://letretro.com/reports/the-state-of-sprints-2026-full-report.pdf">https://letretro.com/reports/the-state-of-sprints-2026-full-report.pdf</a></li>
+<li>Competitor signal designs (Avium, TKTIDE): pace gap (work done % vs sprint elapsed %), over-allocation above ~105% of capacity, stuck-in-review and stale thresholds (7/14 days), unassigned work. <a href="https://www.getavium.com/learn/sprint-risk-forecast">https://www.getavium.com/learn/sprint-risk-forecast</a> , <a href="https://tktide.com/features/sprint-health-risk">https://tktide.com/features/sprint-health-risk</a></li>
+<li>What Relay does differently: each risk comes with a specific fix (who should own it, plan B) and a drafted, per-person nudge; nothing is sent without approval.</li>
+</ul>
+<h2>Cycle 5 (5 Dec 2026)</h2>
+<ul>
+<li>Auto-enrolment 2026/27: earnings trigger £10,000/yr = £833/month, age 22 to State Pension age (The Pensions Regulator, Nest, People&#39;s Pension pages, checked 5 Dec 2026). Used in the payslip y3 finding.</li>
+<li>Other new agent findings are general, well-established rules stated cautiously (holiday pay including regular overtime, Consumer Rights Act 2015 six-year limit, Late Payment of Commercial Debts interest, not admitting liability under motor policies, call-back on known numbers for changed bank details, WCAG 2.2 AA as a named standard, damp and mould as a hazard). No legal advice; wording says &quot;usually&quot;, &quot;may&quot; or &quot;check&quot;.</li>
+<li>Relay: rollover planning to the 3-sprint average finished hours follows the cycle-4 sources (Easy Agile 2026: about 80% of teams roll work over; Retro State of Sprints 2026). Reviewer suggestion uses ownership + recent reviews in the repo + spare capacity, the same signals as GitHub CODEOWNERS and load-balanced review assignment.</li>
+</ul></body></html>
